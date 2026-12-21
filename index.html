@@ -1,14 +1,18 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><title>Horários INEM</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Horários INEM">
-<style>body{background:#000;color:#e8ffe8;font-family:sans-serif;text-align:center;padding:40px 24px;margin:0}
-img{width:120px;height:120px;border-radius:26px}h1{color:#39ff14;font-size:22px}p{color:#9fb;line-height:1.5}
-a.b{display:inline-block;margin-top:18px;background:#39ff14;color:#000;font-weight:700;padding:14px 26px;border-radius:12px;text-decoration:none}</style></head>
-<body><img src="icon-192.png" alt=""><h1>Horários INEM</h1>
-<p id="t">Para instalar: menu ⋮ do Chrome → <b>Instalar app</b> (ou Adicionar ao ecrã inicial).<br>Depois abre o ícone no ecrã inicial.</p>
-<a class="b" href="https://script.google.com/macros/s/AKfycbx2EZDErzUyF2RiWvuChhOuK8D18sB502ZWpKSqMZZpGIiQAE_x7J_ocCtYU05WPLS_/exec">Abrir a app agora</a>
+<style>html,body{margin:0;height:100%;background:#000}
+body{color:#e8ffe8;font-family:sans-serif;text-align:center}
+#land{padding:40px 24px}
+@media (display-mode: standalone){#land{display:none}}
+img.l{width:120px;height:120px;border-radius:26px}h1{color:#39ff14;font-size:22px}p{color:#9fb;line-height:1.5}
+a.b{display:inline-block;margin-top:18px;background:#39ff14;color:#000;font-weight:700;padding:14px 26px;border-radius:12px;text-decoration:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}</style></head>
+<body><div id="land"><img class="l" src="icon-192.png" alt=""><h1>Horários INEM</h1>
+<p>Para instalar: menu ⋮ do Chrome → <b>Instalar app</b> (ou Adicionar ao ecrã inicial).<br>Depois abre o ícone no ecrã inicial.</p>
+<a class="b" href="?app=1">Abrir a app agora</a></div>
 <script>
-var sa=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone;
-if(sa){location.replace("https://script.google.com/macros/s/AKfycbx2EZDErzUyF2RiWvuChhOuK8D18sB502ZWpKSqMZZpGIiQAE_x7J_ocCtYU05WPLS_/exec");}
+var sa=matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone||/[?&]app=1/.test(location.search);
+if(sa){var f=document.createElement("iframe");f.src="https://script.google.com/macros/s/AKfycbx2EZDErzUyF2RiWvuChhOuK8D18sB502ZWpKSqMZZpGIiQAE_x7J_ocCtYU05WPLS_/exec";f.allow="fullscreen";document.body.appendChild(f);}
 </script></body></html>
